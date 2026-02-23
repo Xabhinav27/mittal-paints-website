@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mittal Paints Agency – Mathura's Colour Experts</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8F0;
+    --deep: #1A1208;
+    --gold: #E8A020;
+    --rust: #C84B1A;
+    --teal: #1D6B6E;
+    --sand: #F2E8D6;
+    --white: #FFFFFF;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--deep);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(26,18,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,160,32,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900;
+    color: var(--gold);
+    letter-spacing: 0.03em;
+  }
+  .nav-logo span { color: var(--white); font-weight: 400; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.8); text-decoration: none;
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--deep);
+    padding: 10px 24px; border-radius: 2px;
+    font-weight: 600; font-size: 0.88rem; text-decoration: none;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #d4901a; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--deep);
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 70% 50%, rgba(200,75,26,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 60% at 20% 80%, rgba(29,107,110,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,160,32,0.15);
+    border: 1px solid rgba(232,160,32,0.4);
+    color: var(--gold);
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease forwards;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 24px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p {
+    font-size: 1.1rem; line-height: 1.75;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px; margin-bottom: 40px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-btns { display: flex; gap: 16px; animation: fadeUp 0.7s 0.3s ease both; }
+  .btn-primary {
+    background: var(--gold); color: var(--deep);
+    padding: 16px 36px; font-weight: 700;
+    font-size: 0.95rem; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .btn-primary:hover { background: #d4901a; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.3); color: var(--white);
+    padding: 16px 36px; font-weight: 500;
+    font-size: 0.95rem; border-radius: 2px;
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 48px; margin-top: 60px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700; color: var(--gold);
+  }
+  .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* HERO IMAGE COLLAGE */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; padding-left: 40px;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+  .hero-img {
+    border-radius: 4px; overflow: hidden;
+    aspect-ratio: 4/3;
+    background: #333;
+  }
+  .hero-img:first-child {
+    grid-column: 1 / -1; aspect-ratio: 16/7;
+  }
+  .hero-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.85); transition: filter 0.3s; }
+  .hero-img:hover img { filter: brightness(1); }
+  .img-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    color: white; padding: 16px 14px 10px;
+    font-size: 0.8rem; font-weight: 500;
+  }
+
+  /* BRANDS STRIP */
+  .brands {
+    background: var(--sand);
+    padding: 28px 48px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    text-align: center;
+  }
+  .brands-label {
+    font-size: 0.75rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(26,18,8,0.45);
+    margin-bottom: 18px; font-weight: 600;
+  }
+  .brands-row {
+    display: flex; gap: 48px; justify-content: center; align-items: center; flex-wrap: wrap;
+  }
+  .brand-pill {
+    padding: 8px 22px;
+    border-radius: 100px;
+    font-weight: 700; font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+  .bp-asian { background: #E31837; color: white; }
+  .bp-nerolac { background: #005DAA; color: white; }
+  .bp-berger { background: #F47920; color: white; }
+  .bp-dulux { background: #DA2128; color: white; }
+  .bp-opus { background: #2D2D2D; color: white; }
+  .bp-indigo { background: #003087; color: white; }
+
+  /* SECTION BASE */
+  section { padding: 100px 48px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 600; color: var(--rust);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800; line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .section-sub {
+    font-size: 1.05rem; line-height: 1.7;
+    color: rgba(26,18,8,0.6); max-width: 560px;
+  }
+
+  /* PAINT CATEGORIES */
+  #products { background: var(--cream); }
+  .products-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 56px;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .product-card {
+    border-radius: 6px; overflow: hidden;
+    background: var(--white);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .card-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .card-img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(transparent 50%, rgba(0,0,0,0.35));
+  }
+  .card-body { padding: 22px 24px 28px; }
+  .card-tag {
+    font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+    font-weight: 600; color: var(--rust); margin-bottom: 8px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700; margin-bottom: 10px;
+  }
+  .card-desc { font-size: 0.9rem; color: rgba(26,18,8,0.6); line-height: 1.6; margin-bottom: 18px; }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--sand); padding-top: 18px;
+  }
+  .card-price { font-weight: 700; font-size: 1.05rem; color: var(--deep); }
+  .card-price span { font-size: 0.8rem; font-weight: 400; color: rgba(26,18,8,0.5); }
+  .card-link {
+    color: var(--rust); font-weight: 600; font-size: 0.88rem;
+    text-decoration: none; letter-spacing: 0.03em;
+  }
+  .card-link:hover { text-decoration: underline; }
+
+  /* OFFERS */
+  #offers { background: var(--deep); color: var(--white); }
+  .offers-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    margin-top: 56px;
+  }
+  .offer-card {
+    border-radius: 6px; padding: 36px;
+    border: 1px solid rgba(255,255,255,0.1);
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .offer-card::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 200px; height: 200px; border-radius: 50%;
+    opacity: 0.08;
+  }
+  .offer-card:nth-child(1) { background: linear-gradient(135deg, #1a1208, #2a1f0e); }
+  .offer-card:nth-child(1)::before { background: var(--gold); }
+  .offer-card:nth-child(2) { background: linear-gradient(135deg, #0d3235, #1D6B6E); }
+  .offer-card:nth-child(2)::before { background: var(--teal); }
+  .offer-card:nth-child(3) { background: linear-gradient(135deg, #3a1008, #C84B1A); }
+  .offer-card:nth-child(3)::before { background: var(--rust); }
+  .offer-card:nth-child(4) { background: linear-gradient(135deg, #251010, #7a2020); }
+  .offer-card:nth-child(4)::before { background: #e05050; }
+  .offer-card:hover { border-color: rgba(255,255,255,0.25); }
+  .offer-badge {
+    display: inline-block;
+    background: var(--gold); color: var(--deep);
+    font-weight: 800; font-size: 1.8rem;
+    padding: 6px 16px; border-radius: 2px;
+    margin-bottom: 18px;
+    font-family: 'Playfair Display', serif;
+  }
+  .offer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 700; margin-bottom: 12px;
+  }
+  .offer-desc { font-size: 0.92rem; color: rgba(255,255,255,0.65); line-height: 1.65; margin-bottom: 22px; }
+  .offer-validity {
+    font-size: 0.78rem; color: rgba(255,255,255,0.4);
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  /* COLOR PALETTE SHOWCASE */
+  #colours { background: var(--sand); }
+  .colour-intro {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    margin-bottom: 72px;
+  }
+  .palette-grid {
+    display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px;
+  }
+  .swatch {
+    aspect-ratio: 1; border-radius: 50%;
+    transition: transform 0.2s;
+    cursor: pointer;
+    position: relative;
+  }
+  .swatch:hover { transform: scale(1.2); z-index: 2; }
+  .swatch::after {
+    content: attr(data-name);
+    position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%);
+    white-space: nowrap; font-size: 0.65rem;
+    color: rgba(26,18,8,0.5); opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .swatch:hover::after { opacity: 1; }
+  .palette-row { display: grid; grid-template-columns: repeat(8,1fr); gap: 12px; margin-bottom: 12px; }
+
+  /* WHY US */
+  #why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 32px; margin-top: 56px; }
+  .why-card {
+    padding: 36px 28px;
+    border-radius: 4px;
+    border: 1px solid var(--sand);
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .why-card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.07); }
+  .why-icon {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--sand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin: 0 auto 20px;
+  }
+  .why-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .why-text { font-size: 0.88rem; color: rgba(26,18,8,0.6); line-height: 1.65; }
+
+  /* TESTIMONIALS */
+  #reviews { background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 56px; }
+  .review-card {
+    padding: 32px; border-radius: 6px;
+    background: var(--white);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  }
+  .stars { color: var(--gold); font-size: 1.1rem; margin-bottom: 14px; }
+  .review-text { font-size: 0.93rem; line-height: 1.7; color: rgba(26,18,8,0.7); margin-bottom: 20px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 14px; }
+  .reviewer-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem; color: white;
+  }
+  .reviewer-name { font-weight: 600; font-size: 0.92rem; }
+  .reviewer-loc { font-size: 0.78rem; color: rgba(26,18,8,0.45); }
+
+  /* CONTACT */
+  #contact { background: var(--deep); color: var(--white); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 800; margin-bottom: 24px; }
+  .contact-item { display: flex; gap: 18px; margin-bottom: 28px; align-items: flex-start; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(232,160,32,0.15); border: 1px solid rgba(232,160,32,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0; margin-top: 2px;
+  }
+  .contact-label { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; font-weight: 600; }
+  .contact-value { font-size: 1rem; color: rgba(255,255,255,0.85); line-height: 1.5; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px; color: var(--white);
+    font-family: 'DM Sans', sans-serif; font-size: 0.93rem;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(255,255,255,0.35); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-select option { background: var(--deep); }
+  .form-textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    background: var(--gold); color: var(--deep);
+    padding: 16px 32px; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 0.95rem; letter-spacing: 0.06em;
+    border-radius: 2px; cursor: pointer;
+    text-transform: uppercase; transition: background 0.2s, transform 0.2s;
+  }
+  .form-submit:hover { background: #d4901a; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: #0e0b04;
+    color: rgba(255,255,255,0.5);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  footer .logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); font-weight: 700; }
+  footer p { font-size: 0.85rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 120px 24px 60px; }
+    .hero-visual { display: none; }
+    section { padding: 72px 24px; }
+    .products-grid { grid-template-columns: 1fr 1fr; }
+    .offers-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .colour-intro { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mittal<span> Paints</span></div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#colours">Colours</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:08533900001" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">⭐ 4.8 · 341 Reviews · Mathura's #1 Paint Store</div>
+    <h1>Colour Your World <em>Beautifully</em></h1>
+    <p>Mathura's most trusted paint agency since decades. Premium paints from Asian Paints, Nerolac, Berger & more — with expert advice, free colour consultation, and unbeatable prices.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Paints</a>
+      <a href="#offers" class="btn-outline">View Offers</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">20+</div>
+        <div class="stat-label">Years in Business</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Colours Available</div>
+      </div>
+      <div>
+        <div class="stat-num">6</div>
+        <div class="stat-label">Premium Brands</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?w=900&q=80" alt="Paint store interior">
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&q=80" alt="Colour swatches">
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80" alt="Paint tins">
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS STRIP -->
+<div class="brands reveal">
+  <div class="brands-label">Authorised Dealer for India's Top Paint Brands</div>
+  <div class="brands-row">
+    <span class="brand-pill bp-asian">Asian Paints</span>
+    <span class="brand-pill bp-nerolac">Nerolac</span>
+    <span class="brand-pill bp-berger">Berger</span>
+    <span class="brand-pill bp-dulux">Dulux</span>
+    <span class="brand-pill bp-opus">Opus</span>
+    <span class="brand-pill bp-indigo">Indigo</span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header reveal">
+    <div>
+      <div class="section-tag">Our Range</div>
+      <div class="section-title">Paint for Every Surface</div>
+    </div>
+    <div class="section-sub" style="max-width:340px;text-align:right;">
+      From interior walls to industrial floors — we stock everything you need.
+    </div>
+  </div>
+  <div class="products-grid">
+
+    <div class="product-card reveal">
+      <div class="card-img" style="background: linear-gradient(135deg,#fdf0e0,#f5c57a);">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&q=80" alt="Interior paint" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Interior</div>
+        <div class="card-title">Interior Emulsion</div>
+        <div class="card-desc">Smooth, washable finish for living rooms, bedrooms & more. Available in matte, silk & sheen finishes.</div>
+        <div class="card-footer">
+          <div class="card-price">From ₹380 <span>/ litre</span></div>
+          <a href="#contact" class="card-link">Enquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?w=600&q=80" alt="Exterior paint" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Exterior</div>
+        <div class="card-title">Exterior Weather Shield</div>
+        <div class="card-desc">100% waterproof, UV-resistant coating. Protects against rain, sun & extreme temperatures.</div>
+        <div class="card-footer">
+          <div class="card-price">From ₹450 <span>/ litre</span></div>
+          <a href="#contact" class="card-link">Enquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Luxury paint" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Premium</div>
+        <div class="card-title">Luxury Finish Paints</div>
+        <div class="card-desc">Royale, Impression & metallic textures for sophisticated interiors. Rich depth and brilliant sheen.</div>
+        <div class="card-footer">
+          <div class="card-price">From ₹750 <span>/ litre</span></div>
+          <a href="#contact" class="card-link">Enquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?w=600&q=80" alt="Wood paint" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Wood & Metal</div>
+        <div class="card-title">Wood Polish & Enamel</div>
+        <div class="card-desc">Teak wood finishes, PU polish, synthetic enamel for doors, windows, grills & furniture.</div>
+        <div class="card-footer">
+          <div class="card-price">From ₹320 <span>/ litre</span></div>
+          <a href="#contact" class="card-link">Enquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Texture paint" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Texture</div>
+        <div class="card-title">Texture & Designer Coatings</div>
+        <div class="card-desc">Sand, stone, mosaic and custom textures to give your walls a truly unique personality.</div>
+        <div class="card-footer">
+          <div class="card-price">From ₹600 <span>/ litre</span></div>
+          <a href="#contact" class="card-link">Enquire →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card reveal">
+      <div class="card-img">
+        <img src="https://images.unsplash.com/photo-1590402494610-2c378a9114c6?w=600&q=80" alt="Primer" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="card-body">
+        <div class="card-tag">Primer & Putty</div>
+        <div class="card-title">Wall Primer & Putty</div>
+        <div class="card-desc">Acrylic wall putty, alkali-resistant primers, and sealers that ensure a flawless top coat bond.</div>
+        <div class="card-footer">
+          <div class="card-price">From ₹180 <span>/ kg</span></div>
+          <a href="#contact" class="card-link">Enquire →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-tag" style="color:var(--gold)">Limited Time</div>
+    <div class="section-title" style="color:var(--white)">Hot Deals & Offers</div>
+    <div class="section-sub" style="margin:0 auto;text-align:center;color:rgba(255,255,255,0.55);">
+      Grab the best deals before they're gone. Prices valid while stocks last.
+    </div>
+  </div>
+  <div class="offers-grid">
+
+    <div class="offer-card reveal">
+      <div class="offer-badge">20% OFF</div>
+      <div class="offer-title">Asian Paints Royale Range</div>
+      <div class="offer-desc">Get 20% discount on the complete Royale Luxury Emulsion range. Includes free colour consultation and tinting service.</div>
+      <div class="offer-validity">Valid till 31 March 2026</div>
+    </div>
+
+    <div class="offer-card reveal">
+      <div class="offer-badge">BUY 4+1</div>
+      <div class="offer-title">Nerolac Exterior Coat</div>
+      <div class="offer-desc">Buy 4 litres of Nerolac Excel Total and get 1 litre absolutely free. Best deal for full home exterior projects.</div>
+      <div class="offer-validity">Valid till 28 Feb 2026</div>
+    </div>
+
+    <div class="offer-card reveal">
+      <div class="offer-badge">FREE</div>
+      <div class="offer-title">Colour Consultation Service</div>
+      <div class="offer-desc">Book a free in-home colour consultation worth ₹500 with any purchase above ₹5000. Our expert will visit your home.</div>
+      <div class="offer-validity">Ongoing · T&C Apply</div>
+    </div>
+
+    <div class="offer-card reveal">
+      <div class="offer-badge">15% OFF</div>
+      <div class="offer-title">Berger WeatherCoat Combo</div>
+      <div class="offer-desc">15% off on Berger WeatherCoat All Guard + Putty combo pack. Ideal for full exterior weatherproofing.</div>
+      <div class="offer-validity">Valid till 15 March 2026</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- COLOURS -->
+<section id="colours">
+  <div class="colour-intro">
+    <div class="reveal">
+      <div class="section-tag">Colour Palette</div>
+      <div class="section-title">500+ Shades,<br>Infinite Possibilities</div>
+      <p style="font-size:1rem;line-height:1.7;color:rgba(26,18,8,0.65);margin-bottom:28px;">
+        From bold statement walls to serene pastels — our computerised tinting machine can mix any shade you desire. Visit the store to see our full swatch library or order free samples online.
+      </p>
+      <a href="#contact" class="btn-primary" style="display:inline-block;">Order Colour Samples</a>
+    </div>
+    <div class="reveal">
+      <div class="palette-row">
+        <div class="swatch" style="background:#E63946" data-name="Cherry Red"></div>
+        <div class="swatch" style="background:#F4A261" data-name="Amber"></div>
+        <div class="swatch" style="background:#E9C46A" data-name="Sunflower"></div>
+        <div class="swatch" style="background:#2A9D8F" data-name="Teal"></div>
+        <div class="swatch" style="background:#264653" data-name="Midnight"></div>
+        <div class="swatch" style="background:#A8DADC" data-name="Sky"></div>
+        <div class="swatch" style="background:#457B9D" data-name="Ocean"></div>
+        <div class="swatch" style="background:#1D3557" data-name="Navy"></div>
+      </div>
+      <div class="palette-row">
+        <div class="swatch" style="background:#FFDDD2" data-name="Blush"></div>
+        <div class="swatch" style="background:#E8D5B7" data-name="Cream"></div>
+        <div class="swatch" style="background:#C9ADA1" data-name="Dusty Rose"></div>
+        <div class="swatch" style="background:#9A8C98" data-name="Mauve"></div>
+        <div class="swatch" style="background:#4A4E69" data-name="Indigo"></div>
+        <div class="swatch" style="background:#22223B" data-name="Deep Navy"></div>
+        <div class="swatch" style="background:#6B705C" data-name="Olive"></div>
+        <div class="swatch" style="background:#A5A58D" data-name="Sage"></div>
+      </div>
+      <div class="palette-row">
+        <div class="swatch" style="background:#FFBE0B" data-name="Golden"></div>
+        <div class="swatch" style="background:#FB5607" data-name="Burnt Orange"></div>
+        <div class="swatch" style="background:#FF006E" data-name="Hot Pink"></div>
+        <div class="swatch" style="background:#8338EC" data-name="Violet"></div>
+        <div class="swatch" style="background:#3A86FF" data-name="Cobalt"></div>
+        <div class="swatch" style="background:#06D6A0" data-name="Mint"></div>
+        <div class="swatch" style="background:#EF233C" data-name="Scarlet"></div>
+        <div class="swatch" style="background:#F8F9FA" data-name="Pure White" style="border:1px solid #ddd;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-tag">Why Choose Us</div>
+    <div class="section-title">The Mittal Paints Promise</div>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🎨</div>
+      <div class="why-title">Expert Colour Advice</div>
+      <div class="why-text">Our trained colour consultants help you choose the perfect palette for every room and mood.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🚚</div>
+      <div class="why-title">Fast Home Delivery</div>
+      <div class="why-text">Same-day delivery available within Mathura city. Bulk orders dispatched across UP & nearby districts.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Best Price Guarantee</div>
+      <div class="why-text">We match any local competitor's price. Regular exclusive discounts and combo offers all year round.</div>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-icon">🖥️</div>
+      <div class="why-title">Computer Tinting</div>
+      <div class="why-text">State-of-the-art tinting machine for 1000s of custom shades mixed to perfection in minutes.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-tag">Customer Love</div>
+    <div class="section-title">What Mathura Says</div>
+    <div class="section-sub" style="margin:0 auto;text-align:center;">
+      4.8 ★ average from 341 verified Google reviews
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"Excellent service and a huge variety of paints. The staff helped me choose the right shade for my new home. Price was very competitive compared to other shops in Mathura."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#E8A020;">R</div>
+        <div>
+          <div class="reviewer-name">Rajesh Sharma</div>
+          <div class="reviewer-loc">Vrindavan, Mathura</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"Got the computer tinting done for Asian Paints Royale — the colour matched perfectly with my reference photo. Delivery was on the same day. Highly recommend!"</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#1D6B6E;">P</div>
+        <div>
+          <div class="reviewer-name">Priya Agarwal</div>
+          <div class="reviewer-loc">Govardhan Road, Mathura</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">"Best paint shop in Mathura without doubt. They have every brand, every finish. Staff is knowledgeable and never pushy. Will always come back here for all my projects."</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background:#C84B1A;">A</div>
+        <div>
+          <div class="reviewer-name">Amit Gupta</div>
+          <div class="reviewer-loc">Civil Lines, Mathura</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-tag" style="color:var(--gold)">Visit or Call Us</div>
+      <h2>We're Here to Help You Pick the Perfect Colour</h2>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">Arya Samaj Marg, Opposite Nagar Nigam,<br>Mathura, Uttar Pradesh – 281001</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">085339 XXXXX</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-label">Opening Hours</div>
+          <div class="contact-value">Mon – Sat: 9:00 AM – 8:00 PM<br>Sunday: 10:00 AM – 6:00 PM</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🛵</div>
+        <div>
+          <div class="contact-label">Services</div>
+          <div class="contact-value">In-store shopping · In-store pick-up · Home Delivery</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag" style="color:var(--gold);margin-bottom:16px;">Get a Free Quote</div>
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! We will contact you shortly.');">
+        <div class="form-row">
+          <input class="form-input" type="text" placeholder="Your Name" required>
+          <input class="form-input" type="tel" placeholder="Mobile Number" required>
+        </div>
+        <select class="form-select">
+          <option value="">Select Paint Type</option>
+          <option>Interior Emulsion</option>
+          <option>Exterior Weather Shield</option>
+          <option>Luxury Finish</option>
+          <option>Wood Polish / Enamel</option>
+          <option>Texture Coating</option>
+          <option>Primer & Putty</option>
+        </select>
+        <select class="form-select">
+          <option value="">Select Brand Preference</option>
+          <option>Asian Paints</option>
+          <option>Nerolac</option>
+          <option>Berger</option>
+          <option>Dulux</option>
+          <option>Opus</option>
+          <option>No Preference</option>
+        </select>
+        <textarea class="form-textarea" placeholder="Tell us about your project (area in sq.ft, number of rooms, etc.)"></textarea>
+        <button type="submit" class="form-submit">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Mittal Paints Agency</div>
+  <p>Arya Samaj Marg, Opposite Nagar Nigam, Mathura, UP</p>
+  <p>© 2026 Mittal Paints Agency. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger product cards
+  document.querySelectorAll('.products-grid .product-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.07}s`;
+  });
+</script>
+</body>
+</html>
